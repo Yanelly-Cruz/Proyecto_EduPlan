@@ -1,0 +1,70 @@
+
+/* Modelo de caja uniforme para todos los elementos. */
+*{box-sizing:border-box}
+
+/* Fondo claro, tipografía y distribución principal. */
+body{margin:0;display:flex;min-height:100vh;background:#faf8fc;color:#352b40;font:15px system-ui,sans-serif}
+
+/* Menú lateral en morado pastel. */
+aside{width:235px;background:#e4d4f3;padding:30px 24px;flex-shrink:0}
+aside h1{margin:0;font-size:30px}
+nav{display:grid;gap:10px;margin-top:35px}
+
+/* Estilo general de los botones. */
+button{border:0;border-radius:9px;padding:12px 16px;background:#eee5f7;color:#352b40;font:inherit;cursor:pointer}
+nav button{text-align:left;background:transparent}
+nav button.active,nav button:hover,.primary{background:#cbb1e5;font-weight:600}
+
+/* Área principal de trabajo. */
+main{flex:1;min-width:0;padding:36px;max-width:1250px}
+main>small{color:#8055a5;letter-spacing:2px}
+main>h1{font-size:36px;margin:8px 0}
+p{color:#665b70}
+
+/* Tarjetas de estadísticas en tres columnas. */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0}
+.stats article,.panel{background:white;border:1px solid #e9e0ef;border-radius:16px;padding:24px;box-shadow:0 4px 18px #6b46800a}
+.stats strong{display:block;font-size:36px;color:#8055a5;margin-top:8px}
+
+/* Panel de recomendación inteligente. */
+.recommend{background:#f0e5fa;border-left:4px solid #8055a5;padding:18px;border-radius:10px}
+.panel{margin:20px 0}
+h2{margin:0 0 20px;font-size:21px}
+
+/* Formulario organizado en dos columnas. */
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:7px;font-weight:600}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d9cbe5;border-radius:8px;font:inherit;color:inherit;background:white}
+.wide{grid-column:1/-1}
+
+/* Distribución de cada tarea y sus acciones. */
+.task{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #e9e0ef;padding:15px 0}
+.info{flex:1;min-width:150px}
+.info p{margin:5px 0;white-space:pre-wrap}
+.tag{padding:6px 12px;border-radius:20px;font-size:12px}
+
+/* Colores para distinguir prioridades y eliminación. */
+.alta,.delete{background:#fee2e2;color:#991b1b}
+.media{background:#fef3c7;color:#92400e}
+.baja{background:#dcfce7;color:#166534}
+.finished strong{text-decoration:line-through}
+
+/* Controles y cuadrícula del calendario mensual. */
+.month{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.day{min-height:65px;border:1px solid #e9e0ef;padding:6px;overflow-wrap:anywhere}
+.day span{display:block;background:#eadcf7;padding:4px;margin-top:4px;font-size:12px}
+footer{text-align:center;color:#756780;font-size:13px}
+#error{color:#991b1b}
+[hidden]{display:none!important}
+
+/* Adaptación a pantallas pequeñas. */
+@media(max-width:700px){body{display:block}
+aside{width:auto}
+nav{display:flex;flex-wrap:wrap;margin-top:12px}
+main{padding:16px}
+form{grid-template-columns:1fr}
+.stats{gap:6px}
+.stats article,.panel{padding:12px}
+}
+

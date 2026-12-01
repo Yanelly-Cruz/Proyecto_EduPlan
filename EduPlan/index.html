@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="es">
+
+<!-- Configuración del documento y conexión con los estilos. -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaskSmart</title>
+<link rel="stylesheet" href="static/estilos.css">
+</head>
+<body>
+
+<!-- Menú lateral para cambiar entre las vistas de tareas. -->
+<aside>
+<h1>TaskSmart.</h1>
+<p>Organizador escolar</p>
+<nav>
+<button data-view="all">Inicio</button>
+<button data-view="pending">Pendientes</button>
+<button data-view="done">Completadas</button>
+<button data-view="calendar">Calendario</button>
+</nav>
+</aside>
+
+<!-- Contenido principal del organizador. -->
+<main>
+<small>MI ESPACIO DE ESTUDIO</small>
+<h1>Organiza tu día</h1>
+<p>Una tarea a la vez, un paso más cerca de tu meta.</p>
+
+<!-- Contadores que JavaScript actualiza al cambiar las tareas. -->
+<section class="stats">
+<article>Total<strong id="total">0</strong>
+</article>
+<article>Pendientes<strong id="pending">0</strong>
+</article>
+<article>Completadas<strong id="done">0</strong>
+</article>
+</section>
+
+<!-- Muestra la tarea pendiente con mayor prioridad. -->
+<section class="recommend"><b>Recomendación inteligente</b>
+<p id="recommend">
+</p>
+</section>
+<section class="panel">
+<h2 id="heading">Nueva tarea</h2>
+
+<!-- Formulario para registrar o editar una actividad escolar. -->
+<form id="form">
+<label>Nombre de la tarea<input name="nombre" required>
+</label>
+<label>Materia<input name="materia" required>
+</label>
+<label>Fecha de entrega<input name="fecha" type="date" required>
+</label>
+<label>Dificultad<select name="dificultad"><option>baja</option><option>media</option><option>alta</option></select>
+</label>
+<label class="wide">Descripción<textarea name="descripcion" rows="3"></textarea>
+</label>
+<button class="primary">Guardar tarea</button>
+<button type="button" id="cancel" hidden>Cancelar edición</button>
+</form>
+</section>
+<section class="panel">
+<h2 id="listtitle">Mis actividades</h2>
+
+<!-- Contenedor dinámico de tareas y calendario. -->
+<div id="list">
+</div>
+</section>
+<p id="error" role="alert">
+</p>
+</main>
+
+<!-- Carga JavaScript mediante una ruta relativa, sin servidor. -->
+<script src="static/app.js">
+</script>
+</body></html>

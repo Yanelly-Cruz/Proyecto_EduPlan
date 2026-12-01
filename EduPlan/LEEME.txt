@@ -1,0 +1,5 @@
+Abre esta carpeta en VS Code. Abre index.html en el explorador integrado.
+No requiere servidor. CSS y JS usan rutas relativas. El almacenamiento depende de los permisos del explorador.
+Haskell y Prolog son demostraciones independientes; la interfaz replica sus reglas en JavaScript.
+Prueba Haskell: runghc haskell/Prioridades.hs "1,0,3,7" "2,0,1,1" "3,0,2,4"
+Prueba Prolog: swipl -q -s prolog/reglas.pl -g "prioridad(2,alta,P),writeln(P)" -t halt
